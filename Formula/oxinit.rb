@@ -1,18 +1,18 @@
 class Oxinit < Formula
   desc "Service manager and PID 1 for Linux"
   homepage "https://github.com/youhide/oxinit"
-  version "0.1.0"
+  version "0.2.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   depends_on :linux
 
   on_arm do
-    url "https://github.com/youhide/oxinit/releases/download/v0.1.0/oxinit-v0.1.0-aarch64-linux-musl.tar.gz"
-    sha256 "d7750e8778130312dec7da1a1b7a3ba986aeb1011d316cd14b81853804cbe3e9"
+    url "https://github.com/youhide/oxinit/releases/download/v0.2.0/oxinit-v0.2.0-aarch64-linux-musl.tar.gz"
+    sha256 "8de945ab4a4e4f1184a3e0db424394ad1c647180b2170e07a48a53ff63f04440"
   end
   on_intel do
-    url "https://github.com/youhide/oxinit/releases/download/v0.1.0/oxinit-v0.1.0-x86_64-linux-musl.tar.gz"
-    sha256 "69206038669562470ce83ed222bf7828036a615354aaf69e5d2f7af7f18bdb67"
+    url "https://github.com/youhide/oxinit/releases/download/v0.2.0/oxinit-v0.2.0-x86_64-linux-musl.tar.gz"
+    sha256 "c1b2cb43842a100a28d4b39d26359ff31de7f410c57fca82cdfeffae80385f08"
   end
 
   def install
