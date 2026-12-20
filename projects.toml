@@ -18,6 +18,14 @@
 #   docs         files from the archive installed into share/doc/<name>
 #   completions  subcommand that prints a completion script for a shell name
 #   prereleases  take the newest release even when it is a prerelease
+#   homepage     the homepage, when it is not the repository
+#   cask         instead of a formula, a cask for a macOS app in a .dmg, in
+#                Casks/: a table with asset (the .dmg, with {tag} and
+#                {version}), app (the .app inside), and optionally name,
+#                binary (a path in the app to link into bin), macos (the
+#                oldest macOS, e.g. "big_sur"), auto_updates (the app updates
+#                itself), unsigned (clear the quarantine flag on install) and
+#                zap (paths `brew uninstall --zap` removes)
 
 [chainchaos]
 repo = "youhide/ChainChaos"
@@ -25,6 +33,21 @@ desc = "Blockchain-aware JSON-RPC chaos testing proxy for EVM applications"
 license = "MIT"
 binaries = ["chainchaos"]
 goreleaser = "chainchaos"
+
+[hideterm]
+repo = "youhide/hideTerm"
+desc = "Fast, iTerm2-style terminal written in Rust and drawn on the GPU"
+homepage = "https://youhide.github.io/hideTerm/"
+
+[hideterm.cask]
+name = "hideTerm"
+asset = "hideTerm-{version}-macos-universal.dmg"
+app = "hideTerm.app"
+binary = "Contents/MacOS/hideterm"
+macos = "big_sur"
+auto_updates = true
+unsigned = true
+zap = ["~/.config/hideterm", "~/Library/Saved Application State/io.github.youhide.hideterm.savedState"]
 
 [hidedot]
 repo = "youhide/hideDot"

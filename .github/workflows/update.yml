@@ -17,6 +17,8 @@ on:
 
 permissions:
   contents: write
+  # To keep the schedule alive, below.
+  actions: write
 
 concurrency:
   group: update-formulas
@@ -25,7 +27,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Regenerate
         env:
@@ -38,6 +40,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           git add Formula README.md
+          if compgen -G "Casks/*.rb" > /dev/null; then git add Casks; fi
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
@@ -46,3 +49,12 @@ jobs:
           git config user.email "youri@youhide.com.br"
           git commit -m "$(cat "$RUNNER_TEMP/message")"
           git push
+
+      # GitHub turns a schedule off after 60 days without a commit, and this
+      # one commits only when a project releases. Enabling the workflow again
+      # restarts that count.
+      - name: Keep the schedule alive
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"

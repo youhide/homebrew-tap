@@ -14,6 +14,16 @@ brew install youhide/tap/<formula>
 - **hidetop**: A modern terminal-based system monitor written in Go, offering real-time CPU, memory, Apple Silicon GPU metrics, energy impact, and an interactive process list.
 - **oxinit**: Service manager and PID 1 for Linux *(Linux only)*
 
-Formulas are regenerated from each project's latest GitHub release by
+## Available Casks
+
+macOS apps:
+
+```bash
+brew install --cask youhide/tap/<cask>
+```
+
+- **hideterm**: Fast, iTerm2-style terminal written in Rust and drawn on the GPU
+
+Formulas and casks are regenerated from each project's latest GitHub release by
 [`scripts/update.py`](scripts/update.py), hourly and on every change to
-[`projects.toml`](projects.toml). Do not edit `Formula/` by hand.
+[`projects.toml`](projects.toml). Do not edit `Formula/` or `Casks/` by hand.

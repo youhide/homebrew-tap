@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Regenerate Formula/*.rb and README.md from the latest release of each project.
+"""Regenerate Formula/*.rb, Casks/*.rb and README.md from the latest release of each project.
 
 Projects are listed in projects.toml. Releases are public, so this needs no
 token beyond the workflow's own: GITHUB_TOKEN, when set, only raises the API
 rate limit.
 
-Checksums come from the release's own checksums.txt or <asset>.sha256 files
+Checksums come from the release's own checksums.txt, SHA256SUMS or <asset>.sha256 files
 when it publishes them, and from downloading the asset when it does not.
 
 Usage: scripts/update.py [--message-file PATH]
@@ -23,6 +23,7 @@ import pathlib
 import re
 import sys
 import tomllib
+import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -63,7 +64,7 @@ def published_checksums(release: dict) -> dict[str, str]:
     sums = {}
     for asset in release["assets"]:
         name = asset["name"]
-        if name == "checksums.txt" or name.endswith(".sha256"):
+        if name in ("checksums.txt", "SHA256SUMS") or name.endswith(".sha256"):
             for line in fetch(asset["browser_download_url"]).decode().splitlines():
                 parts = line.split()
                 if len(parts) == 2:
@@ -152,6 +153,64 @@ def render(name: str, project: dict, release: dict) -> str:
     )
 
 
+def render_cask(name: str, project: dict, release: dict) -> str:
+    """A cask for a macOS app shipped as a .dmg (see projects.toml)."""
+    repo = project["repo"]
+    cask = project["cask"]
+    tag = release["tag_name"]
+    version = tag.removeprefix("v")
+    asset = cask["asset"].format(tag=tag, version=version)
+    assets = {a["name"]: a["browser_download_url"] for a in release["assets"]}
+    if asset not in assets:
+        raise RuntimeError(f"{repo} {tag} has no asset {asset}")
+    sha = published_checksums(release).get(asset) or hashlib.sha256(
+        fetch(assets[asset])
+    ).hexdigest()
+    # The url is written with #{version}, as casks do, so it reads the same
+    # from one release to the next.
+    url_asset = cask["asset"].replace("{tag}", "v#{version}").replace("{version}", "#{version}")
+    app = cask["app"]
+    lines = [
+        f'cask "{name}" do',
+        f'  version "{version}"',
+        f'  sha256 "{sha}"',
+        "",
+        f'  url "https://github.com/{repo}/releases/download/v#{{version}}/{url_asset}"',
+        f'  name "{cask.get("name", app.removesuffix(".app"))}"',
+        f'  desc "{project["desc"]}"',
+        f'  homepage "{project.get("homepage", f"https://github.com/{repo}")}"',
+        "",
+        "  livecheck do",
+        "    url :url",
+        "    strategy :github_latest",
+        "  end",
+        "",
+    ]
+    if cask.get("auto_updates"):
+        lines.append("  auto_updates true")
+    if "macos" in cask:
+        lines.append(f'  depends_on macos: ">= :{cask["macos"]}"')
+    lines += ["", f'  app "{app}"']
+    if "binary" in cask:
+        binary = cask["binary"]
+        lines.append(f'  binary "#{{appdir}}/{app}/{binary}", target: "{pathlib.PurePath(binary).name}"')
+    if cask.get("unsigned"):
+        lines += [
+            "",
+            "  # Not notarized yet: without this, macOS refuses to open it.",
+            "  postflight do",
+            '    system_command "/usr/bin/xattr",',
+            f'                   args: ["-dr", "com.apple.quarantine", "#{{appdir}}/{app}"]',
+            "  end",
+        ]
+    if "zap" in cask:
+        lines += ["", "  zap trash: ["]
+        lines += [f'    "{path}",' for path in cask["zap"]]
+        lines.append("  ]")
+    lines.append("end")
+    return "\n".join(lines) + "\n"
+
+
 def readme(projects: dict) -> str:
     lines = [
         "# homebrew-tap",
@@ -165,16 +224,33 @@ def readme(projects: dict) -> str:
         "## Available Formulas",
         "",
     ]
+    casks = {n: p for n, p in projects.items() if "cask" in p}
     for name, project in sorted(projects.items()):
+        if name in casks:
+            continue
         linux_only = "" if any(
             k.startswith("darwin_") for k in asset_names(project, "v0")
         ) else " *(Linux only)*"
         lines.append(f"- **{name}**: {project['desc']}{linux_only}")
+    if casks:
+        lines += [
+            "",
+            "## Available Casks",
+            "",
+            "macOS apps:",
+            "",
+            "```bash",
+            f"brew install --cask {TAP}/<cask>",
+            "```",
+            "",
+        ]
+        for name, project in sorted(casks.items()):
+            lines.append(f"- **{name}**: {project['desc']}")
     lines += [
         "",
-        "Formulas are regenerated from each project's latest GitHub release by",
+        "Formulas and casks are regenerated from each project's latest GitHub release by",
         "[`scripts/update.py`](scripts/update.py), hourly and on every change to",
-        "[`projects.toml`](projects.toml). Do not edit `Formula/` by hand.",
+        "[`projects.toml`](projects.toml). Do not edit `Formula/` or `Casks/` by hand.",
         "",
     ]
     return "\n".join(lines)
@@ -195,14 +271,27 @@ def main() -> int:
 
     projects = tomllib.loads((ROOT / "projects.toml").read_text())
     (ROOT / "Formula").mkdir(exist_ok=True)
+    if any("cask" in p for p in projects.values()):
+        (ROOT / "Casks").mkdir(exist_ok=True)
 
     failed = []
     bumped = []
     for name, project in sorted(projects.items()):
-        path = ROOT / "Formula" / f"{name}.rb"
+        is_cask = "cask" in project
+        path = ROOT / ("Casks" if is_cask else "Formula") / f"{name}.rb"
         try:
-            release = latest_release(project["repo"], project.get("prereleases", False))
-            formula = render(name, project, release)
+            try:
+                release = latest_release(project["repo"], project.get("prereleases", False))
+            except urllib.error.HTTPError as err:
+                # A project listed before its first release is not broken.
+                if err.code == 404 and not path.exists():
+                    print(f"{name}: no release yet")
+                    continue
+                raise
+            if is_cask:
+                formula = render_cask(name, project, release)
+            else:
+                formula = render(name, project, release)
         except Exception as err:  # one broken project must not hold back the rest
             print(f"::error::{name}: {err}", file=sys.stderr)
             failed.append(name)
