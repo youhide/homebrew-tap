@@ -212,40 +212,35 @@ def render_cask(name: str, project: dict, release: dict) -> str:
 
 
 def readme(projects: dict) -> str:
+    """The README: every formula and cask in one list, each with the command
+    that installs it."""
     lines = [
         "# homebrew-tap",
         "",
         "🍺 homebrew tap for my dark tools. May the brew be with you, hmmmm.",
         "",
         "```bash",
-        f"brew install {TAP}/<formula>",
+        f"brew install {TAP}/<formula>          # command-line tools",
+        f"brew install --cask {TAP}/<cask>      # macOS apps",
         "```",
         "",
-        "## Available Formulas",
+        "## Available",
         "",
+        "| Name | Kind | Install | Description |",
+        "|---|---|---|---|",
     ]
-    casks = {n: p for n, p in projects.items() if "cask" in p}
     for name, project in sorted(projects.items()):
-        if name in casks:
-            continue
-        linux_only = "" if any(
-            k.startswith("darwin_") for k in asset_names(project, "v0")
-        ) else " *(Linux only)*"
-        lines.append(f"- **{name}**: {project['desc']}{linux_only}")
-    if casks:
-        lines += [
-            "",
-            "## Available Casks",
-            "",
-            "macOS apps:",
-            "",
-            "```bash",
-            f"brew install --cask {TAP}/<cask>",
-            "```",
-            "",
-        ]
-        for name, project in sorted(casks.items()):
-            lines.append(f"- **{name}**: {project['desc']}")
+        if "cask" in project:
+            kind = "macOS app"
+            command = f"brew install --cask {TAP}/{name}"
+        else:
+            linux_only = not any(
+                k.startswith("darwin_") for k in asset_names(project, "v0")
+            )
+            kind = "Linux only" if linux_only else "CLI"
+            command = f"brew install {TAP}/{name}"
+        desc = project["desc"].replace("|", "\\|")
+        lines.append(f"| **{name}** | {kind} | `{command}` | {desc} |")
     lines += [
         "",
         "Formulas and casks are regenerated from each project's latest GitHub release by",
