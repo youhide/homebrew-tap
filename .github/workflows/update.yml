@@ -2,11 +2,12 @@ name: Update formulas
 
 # Pulls instead of being pushed to: the projects publish releases and know
 # nothing about this tap, so none of them needs a token with write access here.
-# A release shows up within the hour; run this by hand to skip the wait.
+# A release shows up within six hours; run this by hand to skip the wait.
+# Hourly runs spent 720 Actions minutes a month for a few releases.
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
     branches: [main]

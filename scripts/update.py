@@ -244,7 +244,7 @@ def readme(projects: dict) -> str:
     lines += [
         "",
         "Formulas and casks are regenerated from each project's latest GitHub release by",
-        "[`scripts/update.py`](scripts/update.py), hourly and on every change to",
+        "[`scripts/update.py`](scripts/update.py), every six hours and on every change to",
         "[`projects.toml`](projects.toml). Do not edit `Formula/` or `Casks/` by hand.",
         "",
     ]
