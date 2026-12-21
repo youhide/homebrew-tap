@@ -1,6 +1,6 @@
 cask "hideterm" do
-  version "0.1.10"
-  sha256 "efce32ea2b07fb88f9aa0fcd4e4ee35acd79ead94695419a2360366a05408de1"
+  version "0.1.16"
+  sha256 "262299939fd4d838f95ffb36e722d607a0f256af9f2064ee60b974e1f5a38c53"
 
   url "https://github.com/youhide/hideTerm/releases/download/v#{version}/hideTerm-#{version}-macos-universal.dmg"
   name "hideTerm"
