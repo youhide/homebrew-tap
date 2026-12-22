@@ -68,6 +68,21 @@ quit = "io.github.youhide.hidecore"
 leave = ["Contents/MacOS/hidecore", "leave"]
 zap = ["~/.config/hidecore", "~/.hidecore", "~/Library/Preferences/io.github.youhide.hidecore.plist", "~/Library/Saved Application State/io.github.youhide.hidecore.savedState"]
 
+[hidegit]
+repo = "youhide/hideGit"
+desc = "Simple, native Git client with a commit graph and pull request alerts"
+homepage = "https://youhide.github.io/hideGit/"
+
+[hidegit.cask]
+name = "hideGit"
+asset = "hideGit-{version}-macos-universal.dmg"
+app = "hideGit.app"
+binary = "Contents/MacOS/hidegit"
+macos = "big_sur"
+auto_updates = true
+quit = "com.youhide.hidegit"
+zap = ["~/Library/Application Support/com.youhide.hidegit", "~/Library/Preferences/com.youhide.hidegit.plist", "~/Library/Saved Application State/com.youhide.hidegit.savedState"]
+
 [hidedot]
 repo = "youhide/hideDot"
 desc = "A dotfiles manager written in Go"
