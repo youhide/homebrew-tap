@@ -201,9 +201,10 @@ def render_cask(name: str, project: dict, release: dict) -> str:
         if "leave" in cask:
             program, *args = cask["leave"]
             words = ", ".join(f'"{arg}"' for arg in args)
+            # It must not keep anyone from removing the app.
             stanzas.append(
-                f'script: {{\n              executable: "#{{appdir}}/{app}/{program}",\n'
-                f"              args:       [{words}],\n            }}"
+                f'script: {{\n              executable:   "#{{appdir}}/{app}/{program}",\n'
+                f"              args:         [{words}],\n              must_succeed: false,\n            }}"
             )
         lines += ["", "  uninstall " + ",\n            ".join(stanzas)]
     if cask.get("unsigned"):

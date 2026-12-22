@@ -26,7 +26,8 @@
 #                oldest macOS, e.g. "big_sur"), auto_updates (the app updates
 #                itself), quit (the bundle identifier of the app to quit
 #                before it is removed), leave (a program in the app and its
-#                arguments, run before the app is removed), unsigned (clear the quarantine flag on install) and
+#                arguments, run before the app is removed, which goes on if it
+#                fails), unsigned (clear the quarantine flag on install) and
 #                zap (paths `brew uninstall --zap` removes)
 
 [chainchaos]
