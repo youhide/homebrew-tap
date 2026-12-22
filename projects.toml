@@ -24,7 +24,9 @@
 #                {version}), app (the .app inside), and optionally name,
 #                binary (a path in the app to link into bin), macos (the
 #                oldest macOS, e.g. "big_sur"), auto_updates (the app updates
-#                itself), unsigned (clear the quarantine flag on install) and
+#                itself), quit (the bundle identifier of the app to quit
+#                before it is removed), leave (a program in the app and its
+#                arguments, run before the app is removed), unsigned (clear the quarantine flag on install) and
 #                zap (paths `brew uninstall --zap` removes)
 
 [chainchaos]
@@ -48,6 +50,22 @@ macos = "big_sur"
 auto_updates = true
 unsigned = true
 zap = ["~/.config/hideterm", "~/Library/Saved Application State/io.github.youhide.hideterm.savedState"]
+
+[hidecore]
+repo = "youhide/hideCore"
+desc = "Native, fast Docker engine and Linux machines"
+homepage = "https://youhide.github.io/hideCore/"
+
+[hidecore.cask]
+name = "hideCore"
+asset = "hideCore-{version}-macos-universal.dmg"
+app = "hideCore.app"
+binary = "Contents/MacOS/hidecore"
+macos = "ventura"
+auto_updates = true
+quit = "io.github.youhide.hidecore"
+leave = ["Contents/MacOS/hidecore", "leave"]
+zap = ["~/.config/hidecore", "~/.hidecore", "~/Library/Preferences/io.github.youhide.hidecore.plist", "~/Library/Saved Application State/io.github.youhide.hidecore.savedState"]
 
 [hidedot]
 repo = "youhide/hideDot"

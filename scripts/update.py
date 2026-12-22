@@ -194,6 +194,18 @@ def render_cask(name: str, project: dict, release: dict) -> str:
     if "binary" in cask:
         binary = cask["binary"]
         lines.append(f'  binary "#{{appdir}}/{app}/{binary}", target: "{pathlib.PurePath(binary).name}"')
+    if "quit" in cask or "leave" in cask:
+        stanzas = []
+        if "quit" in cask:
+            stanzas.append(f'quit:   "{cask["quit"]}"')
+        if "leave" in cask:
+            program, *args = cask["leave"]
+            words = ", ".join(f'"{arg}"' for arg in args)
+            stanzas.append(
+                f'script: {{\n              executable: "#{{appdir}}/{app}/{program}",\n'
+                f"              args:       [{words}],\n            }}"
+            )
+        lines += ["", "  uninstall " + ",\n            ".join(stanzas)]
     if cask.get("unsigned"):
         lines += [
             "",
@@ -301,7 +313,13 @@ def main() -> int:
         else:
             print(f"{name}: {release['tag_name']}, unchanged")
 
-    (ROOT / "README.md").write_text(readme(projects))
+    # What has no release yet cannot be installed.
+    offered = {
+        name: project
+        for name, project in projects.items()
+        if (ROOT / ("Casks" if "cask" in project else "Formula") / f"{name}.rb").exists()
+    }
+    (ROOT / "README.md").write_text(readme(offered))
 
     if message_file:
         message_file.write_text(", ".join(bumped) or "Update formulas")
