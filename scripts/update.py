@@ -189,7 +189,7 @@ def render_cask(name: str, project: dict, release: dict) -> str:
     if cask.get("auto_updates"):
         lines.append("  auto_updates true")
     if "macos" in cask:
-        lines.append(f'  depends_on macos: ">= :{cask["macos"]}"')
+        lines.append(f'  depends_on macos: :{cask["macos"]}')
     lines += ["", f'  app "{app}"']
     if "binary" in cask:
         binary = cask["binary"]
