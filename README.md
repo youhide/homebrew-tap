@@ -12,6 +12,7 @@ brew install --cask youhide/tap/<cask>      # macOS apps
 | Name | Kind | Install | Description |
 |---|---|---|---|
 | **chainchaos** | CLI | `brew install youhide/tap/chainchaos` | Blockchain-aware JSON-RPC chaos testing proxy for EVM applications |
+| **hidecore** | macOS app | `brew install --cask youhide/tap/hidecore` | Native, fast Docker engine and Linux machines |
 | **hidedot** | CLI | `brew install youhide/tap/hidedot` | A dotfiles manager written in Go |
 | **hidegit** | macOS app | `brew install --cask youhide/tap/hidegit` | Simple, native Git client with a commit graph and pull request alerts |
 | **hidepass** | CLI | `brew install youhide/tap/hidepass` | Pass-compatible password manager: same store, same gpg keys, more features |
