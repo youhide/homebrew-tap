@@ -13,6 +13,7 @@ brew install --cask youhide/tap/<cask>      # macOS apps
 |---|---|---|---|
 | **chainchaos** | CLI | `brew install youhide/tap/chainchaos` | Blockchain-aware JSON-RPC chaos testing proxy for EVM applications |
 | **hidedot** | CLI | `brew install youhide/tap/hidedot` | A dotfiles manager written in Go |
+| **hidegit** | macOS app | `brew install --cask youhide/tap/hidegit` | Simple, native Git client with a commit graph and pull request alerts |
 | **hidepass** | CLI | `brew install youhide/tap/hidepass` | Pass-compatible password manager: same store, same gpg keys, more features |
 | **hideterm** | macOS app | `brew install --cask youhide/tap/hideterm` | Fast, iTerm2-style terminal written in Rust and drawn on the GPU |
 | **hidetop** | CLI | `brew install youhide/tap/hidetop` | A modern terminal-based system monitor written in Go, offering real-time CPU, memory, Apple Silicon GPU metrics, energy impact, and an interactive process list. |
