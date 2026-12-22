@@ -13,7 +13,7 @@ cask "hidegit" do
   end
 
   auto_updates true
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "hideGit.app"
   binary "#{appdir}/hideGit.app/Contents/MacOS/hidegit", target: "hidegit"
