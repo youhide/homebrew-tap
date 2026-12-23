@@ -39,7 +39,7 @@ goreleaser = "chainchaos"
 
 [hideterm]
 repo = "youhide/hideTerm"
-desc = "Fast, iTerm2-style terminal written in Rust and drawn on the GPU"
+desc = "Fast, beautiful terminal written in Rust and drawn on the GPU"
 homepage = "https://youhide.github.io/hideTerm/"
 
 [hideterm.cask]

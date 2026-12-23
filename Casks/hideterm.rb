@@ -4,7 +4,7 @@ cask "hideterm" do
 
   url "https://github.com/youhide/hideTerm/releases/download/v#{version}/hideTerm-#{version}-macos-universal.dmg"
   name "hideTerm"
-  desc "Fast, iTerm2-style terminal written in Rust and drawn on the GPU"
+  desc "Fast, beautiful terminal written in Rust and drawn on the GPU"
   homepage "https://youhide.github.io/hideTerm/"
 
   livecheck do
