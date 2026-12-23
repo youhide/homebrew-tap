@@ -18,12 +18,6 @@ cask "hideterm" do
   app "hideTerm.app"
   binary "#{appdir}/hideTerm.app/Contents/MacOS/hideterm", target: "hideterm"
 
-  # Not notarized yet: without this, macOS refuses to open it.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/hideTerm.app"]
-  end
-
   zap trash: [
     "~/.config/hideterm",
     "~/Library/Saved Application State/io.github.youhide.hideterm.savedState",

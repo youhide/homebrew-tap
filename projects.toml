@@ -49,7 +49,6 @@ app = "hideTerm.app"
 binary = "Contents/MacOS/hideterm"
 macos = "big_sur"
 auto_updates = true
-unsigned = true
 zap = ["~/.config/hideterm", "~/Library/Saved Application State/io.github.youhide.hideterm.savedState"]
 
 [hidecore]
