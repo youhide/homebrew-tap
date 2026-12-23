@@ -1,6 +1,6 @@
 cask "hidecore" do
-  version "0.2.0"
-  sha256 "6c787664f65e52479039cf0b1708fe8625bcb2382c731c5d12f117346296acd4"
+  version "0.3.0"
+  sha256 "82d6814219ac175e4e67035abba0de1001602289eb450d88993ed7807262cfee"
 
   url "https://github.com/youhide/hideCore/releases/download/v#{version}/hideCore-#{version}-macos-universal.dmg"
   name "hideCore"
