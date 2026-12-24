@@ -47,7 +47,7 @@ name = "hideTerm"
 asset = "hideTerm-{version}-macos-universal.dmg"
 app = "hideTerm.app"
 binary = "Contents/MacOS/hideterm"
-macos = "big_sur"
+macos = "monterey"
 auto_updates = true
 zap = ["~/.config/hideterm", "~/Library/Saved Application State/io.github.youhide.hideterm.savedState"]
 
