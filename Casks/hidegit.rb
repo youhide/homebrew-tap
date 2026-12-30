@@ -1,6 +1,6 @@
 cask "hidegit" do
-  version "0.3.0"
-  sha256 "5c5e5014154bbc9db8a94da5b4022416d8a7ee264f5d0b4ec418a993ff944079"
+  version "0.3.1"
+  sha256 "0b8efe1c1b0849b1d5fef1b1ed663f8ab7cad32ef62be82a970fa14c7a6544bb"
 
   url "https://github.com/youhide/hideGit/releases/download/v#{version}/hideGit-#{version}-macos-universal.dmg"
   name "hideGit"
